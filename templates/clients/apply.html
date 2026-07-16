@@ -1,0 +1,259 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+Postuler — Qavah Youth Leadership Challenge 2026
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> / Postuler
+        </div>
+        <h1>Soumettez votre projet</h1>
+        <p>
+            Remplissez le formulaire ci-dessous pour candidater gratuitement à la 4ᵉ édition
+            du Qavah Youth Leadership Challenge. Comptez environ 10 minutes.
+        </p>
+    </div>
+</section>
+
+<!-- FORMULAIRE -->
+
+<section class="content-block alt">
+    <div class="container">
+
+        <div class="apply-form-wrap">
+
+            <div class="eligibility-strip">
+                <div class="eligibility-item">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <strong>12 à 22 ans</strong>
+                        <span>Jeunes du programme Compassion, étudiants, diplômés, entrepreneurs</span>
+                    </div>
+                </div>
+                <div class="eligibility-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <div>
+                        <strong>4 pôles stratégiques</strong>
+                        <span>Votre projet doit s'inscrire dans l'un des 4 axes du QYLC 2026</span>
+                    </div>
+                </div>
+                <div class="eligibility-item">
+                    <i class="fa-solid fa-video"></i>
+                    <div>
+                        <strong>Vidéo de 5 min max</strong>
+                        <span>Une vidéo de présentation de votre projet est requise</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if messages %}
+            <div class="modal-overlay" id="successModal">
+                <canvas class="confetti-canvas"></canvas>
+                <div class="modal-box">
+                    <button type="button" class="modal-close" aria-label="Fermer">&times;</button>
+                    <div class="modal-icon">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                    <h3>Candidature envoyée !</h3>
+                    {% for message in messages %}
+                    <p>{{ message }}</p>
+                    {% endfor %}
+                    <p class="modal-wish">Bonne chance pour la suite du QYLC 2026 !</p>
+                    <button type="button" class="btn-primary modal-ok">Merci, c'est noté !</button>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if form.errors %}
+            <div class="alert alert-error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Merci de corriger les champs indiqués ci-dessous avant de soumettre votre candidature.
+            </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                <!-- SECTION 1 -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="step-no">1</span>
+                        <h3>Vos informations</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+                            {{ form.full_name }}
+                            {% if form.full_name.errors %}<span class="field-error">{{ form.full_name.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="{{ form.age.id_for_label }}">{{ form.age.label }}</label>
+                            {{ form.age }}
+                            {% if form.age.errors %}<span class="field-error">{{ form.age.errors.0 }}</span>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.gender.id_for_label }}">{{ form.gender.label }}</label>
+                            {{ form.gender }}
+                            {% if form.gender.errors %}<span class="field-error">{{ form.gender.errors.0 }}</span>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+                            {{ form.city }}
+                            {% if form.city.errors %}<span class="field-error">{{ form.city.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.zone.id_for_label }}">{{ form.zone.label }}</label>
+                            {{ form.zone }}
+                            {% if form.zone.errors %}<span class="field-error">{{ form.zone.errors.0 }}</span>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.compassion_center.id_for_label }}">{{ form.compassion_center.label }}</label>
+                            {{ form.compassion_center }}
+                            <span class="help-text">{{ form.compassion_center.help_text }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2 -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="step-no">2</span>
+                        <h3>Votre projet</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.project_title.id_for_label }}">{{ form.project_title.label }}</label>
+                            {{ form.project_title }}
+                            {% if form.project_title.errors %}<span class="field-error">{{ form.project_title.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.axis.id_for_label }}">{{ form.axis.label }}</label>
+                            {{ form.axis }}
+                            {% if form.axis.errors %}<span class="field-error">{{ form.axis.errors.0 }}</span>{% endif %}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.participation_type.id_for_label }}">{{ form.participation_type.label }}</label>
+                            {{ form.participation_type }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.team_members.id_for_label }}">{{ form.team_members.label }}</label>
+                            {{ form.team_members }}
+                            <span class="help-text">{{ form.team_members.help_text }}</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.problem_statement.id_for_label }}">{{ form.problem_statement.label }}</label>
+                            {{ form.problem_statement }}
+                            {% if form.problem_statement.errors %}<span class="field-error">{{ form.problem_statement.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.proposed_solution.id_for_label }}">{{ form.proposed_solution.label }}</label>
+                            {{ form.proposed_solution }}
+                            {% if form.proposed_solution.errors %}<span class="field-error">{{ form.proposed_solution.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.beneficiaries_count.id_for_label }}">{{ form.beneficiaries_count.label }}</label>
+                            {{ form.beneficiaries_count }}
+                            {% if form.beneficiaries_count.errors %}<span class="field-error">{{ form.beneficiaries_count.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3 -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="step-no">3</span>
+                        <h3>Documents à fournir</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.video_link.id_for_label }}">{{ form.video_link.label }}</label>
+                            {{ form.video_link }}
+                            <span class="help-text">{{ form.video_link.help_text }}</span>
+                            {% if form.video_link.errors %}<span class="field-error">{{ form.video_link.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="{{ form.project_file.id_for_label }}">{{ form.project_file.label }}</label>
+                            {{ form.project_file }}
+                            <span class="help-text">Format PDF recommandé.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4 -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span class="step-no">4</span>
+                        <h3>Validation</h3>
+                    </div>
+
+                    <label class="form-check">
+                        {{ form.accepts_rules }}
+                        <span>
+                            Je certifie l'exactitude des informations fournies et j'accepte le
+                            règlement de la 4ᵉ édition du Qavah Youth Leadership Challenge.
+                        </span>
+                    </label>
+                    {% if form.accepts_rules.errors %}<span class="field-error">{{ form.accepts_rules.errors.0 }}</span>{% endif %}
+
+                    <div style="margin-top:28px;">
+                        <button type="submit" class="btn-primary apply-submit">
+                            Envoyer ma candidature
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

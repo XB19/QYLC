@@ -1,0 +1,159 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+À propos — Qavah Youth Leadership Challenge 2026
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> / À propos
+        </div>
+        <h1>À propos du QYLC 2026</h1>
+        <p>
+            Depuis trois éditions, le Qavah Youth Leadership Challenge forme et mobilise
+            des centaines de jeunes leaders togolais et africains autour de la vision de Qavah :
+            « mettre ensemble, attendre avec espoir et construire pour demain ».
+        </p>
+    </div>
+</section>
+
+<!-- CONTEXTE -->
+
+<section class="about-qylc">
+    <div class="container">
+        <div class="about-grid">
+
+            <div class="about-image">
+                <img src="{% static 'images/about.jpg' %}" alt="Contexte QYLC">
+            </div>
+
+            <div class="about-content">
+                <div class="section-tag">Contexte & justification</div>
+                <p style="font-size:1.2rem;line-height:1.6;">
+                    Les défis auxquels nos sociétés font face — chômage des jeunes, gestion des déchets,
+                    inclusion sociale, adaptation climatique, fracture numérique — nécessitent désormais
+                    non seulement des leaders inspirés, mais aussi des leaders capables de transformer
+                    les idées en solutions concrètes et collectives. C'est dans cette dynamique que
+                    s'inscrit la 4ᵉ édition prévue en 2026.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- OBJECTIF GENERAL -->
+
+<section class="content-block alt">
+    <div class="container">
+        <div class="center">
+            <div class="section-badge">Objectif général</div>
+        </div>
+        <p class="content-lead">
+            Renforcer le leadership et l'innovation des jeunes pour qu'ils deviennent des agents
+            de transformation communautaire et citoyenne.
+        </p>
+    </div>
+</section>
+
+<!-- OBJECTIFS SPECIFIQUES -->
+
+<section class="content-block">
+    <div class="container">
+        <div class="center">
+            <div class="section-badge">Objectifs spécifiques</div>
+        </div>
+
+        <div class="about-values">
+            {% for obj in objectifs_specifiques %}
+            <div class="value-card">
+                <span class="value-num">{{ forloop.counter }}</span>
+                <p>{{ obj }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- PUBLIC CIBLE -->
+
+<section class="content-block alt">
+    <div class="container">
+        <div class="center">
+            <div class="section-badge">Public cible</div>
+        </div>
+
+        <p class="content-lead">
+            Jeunes ou groupes de jeunes du programme de Compassion International Togo, âgés de 12 à 22 ans,
+            étudiants, diplômés, jeunes entrepreneurs ou acteurs associatifs.
+        </p>
+
+        <div class="audience-grid">
+
+            <div class="audience-card reveal">
+                <i class="fa-solid fa-users"></i>
+                <h4><span class="counter" data-target="100">0</span> participants</h4>
+                <p>Sélectionnés à l'échelle nationale pour cette 4ᵉ édition.</p>
+            </div>
+
+            <div class="audience-card reveal">
+                <i class="fa-solid fa-venus"></i>
+                <h4>≥ 50 %</h4>
+                <p>De femmes parmi les participants sélectionnés.</p>
+            </div>
+
+            <div class="audience-card reveal">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <h4>Inclusion</h4>
+                <p>Des jeunes issus de milieux défavorisés ou de zones rurales.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DURABILITE -->
+
+<section class="content-block">
+    <div class="container">
+        <div class="center">
+            <div class="section-badge">Durabilité du programme</div>
+        </div>
+
+        <div class="about-values">
+            {% for point in durabilite %}
+            <div class="value-card">
+                <span class="value-num"><i class="fa-solid fa-seedling"></i></span>
+                <p>{{ point }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-final">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-badge">
+            Prêt(e) à devenir un agent de transformation ?
+        </div>
+        <p>
+            Rejoignez la 4e édition du Qavah Youth Leadership Challenge
+            et faites partie de la prochaine génération de leaders africains.
+        </p>
+        <div class="cta-buttons">
+            <a href="{% url 'apply' %}" class="btn-orange">Postuler maintenant</a>
+            <a href="{% url 'axes' %}" class="btn-outline">Découvrir les axes</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

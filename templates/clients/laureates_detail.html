@@ -1,0 +1,99 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+Lauréats {{ edition_label }} édition — Qavah Youth Leadership Challenge
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> /
+            <a href="{% url 'laureates' %}">Lauréats</a> /
+            {{ edition_label }} édition
+        </div>
+        <h1>Lauréats — {{ edition_label }} édition{% if edition_year %} ({{ edition_year }}){% endif %}</h1>
+        <p>
+            Découvrez les 1ers prix de chacun des 4 pôles stratégiques du
+            Qavah Youth Leadership Challenge.
+        </p>
+    </div>
+</section>
+
+<!-- LAUREATS -->
+
+<section class="content-block">
+    <div class="container">
+
+        <a href="{% url 'laureates' %}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Toutes les éditions
+        </a>
+
+        <div class="laureates-grid">
+            {% for item in winners %}
+            <article class="laureate-card{% if not item.winner %} is-pending{% endif %}">
+
+                <div class="laureate-photo">
+                    {% if item.winner and item.winner.photo %}
+                    <img src="{{ item.winner.photo.url }}" alt="{{ item.winner.full_name }}">
+                    {% else %}
+                    <div class="laureate-placeholder">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    {% endif %}
+                    <span class="laureate-rank">
+                        <i class="fa-solid fa-medal"></i>
+                        1er Prix
+                    </span>
+                </div>
+
+                <div class="laureate-info">
+                    <span class="laureate-axis">{{ item.axis.title }}</span>
+
+                    {% if item.winner %}
+                    <h3>{{ item.winner.full_name }}</h3>
+                    <p>{{ item.winner.project_title }}</p>
+                    {% else %}
+                    <h3>À annoncer</h3>
+                    <p>
+                        {% if remise_date %}
+                        Résultats le {{ remise_date|date:"d F Y" }}
+                        {% else %}
+                        Résultats à venir
+                        {% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-final">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-badge">
+            Et si le prochain lauréat, c'était vous ?
+        </div>
+        <p>
+            Soumettez votre projet dès maintenant et tentez de rejoindre le
+            palmarès du Qavah Youth Leadership Challenge.
+        </p>
+        <div class="cta-buttons">
+            <a href="{% url 'apply' %}" class="btn-orange">Postuler maintenant</a>
+            <a href="{% url 'prizes' %}" class="btn-outline">Voir les prix</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

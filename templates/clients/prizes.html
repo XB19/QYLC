@@ -1,0 +1,104 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+Prix & Récompenses — Qavah Youth Leadership Challenge 2026
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> / Prix
+        </div>
+        <h1>Prix & récompenses</h1>
+        <p>
+            Chacun des 4 pôles stratégiques récompense ses meilleurs projets,
+            pour un total nationale de plusieurs millions de FCFA.
+        </p>
+    </div>
+</section>
+
+<!-- MONTANT PRINCIPAL -->
+
+<section class="awards">
+    <div class="container">
+        <div class="section-badge">Par pôle stratégique</div>
+
+        <div class="award-main">
+            <span>Jusqu'à</span>
+            <strong><span class="counter" data-target="1000000">0</span></strong>
+            <em>FCFA</em>
+            <span>pour le premier prix de chaque axe</span>
+        </div>
+
+        <div class="data-table-wrap" style="max-width:720px;margin:0 auto;">
+            <table class="prize-table">
+                <tbody>
+                    {% for p in prize_table %}
+                    <tr>
+                        <td>{{ p.rank }}</td>
+                        <td><span class="counter" data-target="{{ p.amount }}" data-suffix=" FCFA">0</span></td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td>Total / pôle</td>
+                        <td><span class="counter" data-target="{{ prize_total_per_axis }}" data-suffix=" FCFA">0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="content-lead" style="margin-top:40px;">
+            Soit une enveloppe globale de
+            <strong style="color:var(--orange);">
+                <span class="counter" data-target="{{ prize_grand_total }}" data-suffix=" FCFA">0</span>
+            </strong>
+            répartie sur les {{ axes_count }} pôles stratégiques du QYLC 2026.
+        </p>
+    </div>
+</section>
+
+<!-- PRIX THEMATIQUES -->
+
+<section class="content-block alt">
+    <div class="container">
+        <div class="center">
+            <div class="section-badge">Prix thématiques & accompagnement</div>
+        </div>
+
+        <div class="prize-cards">
+            {% for award in awards %}
+            <div class="prize-card reveal">
+                <i class="{{ award.icon }}"></i>
+                <h4>{{ award.title }}</h4>
+                <p>{{ award.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-final">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-badge">
+            Votre projet peut faire partie des lauréats 2026
+        </div>
+        <p>
+            Soumettez votre candidature et tentez de remporter l'un des prix
+            de la 4e édition du Qavah Youth Leadership Challenge.
+        </p>
+        <div class="cta-buttons">
+            <a href="{% url 'apply' %}" class="btn-orange">Postuler maintenant</a>
+            <a href="{% url 'process' %}" class="btn-outline">Voir les critères</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

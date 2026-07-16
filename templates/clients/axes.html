@@ -1,0 +1,81 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+Axes stratégiques — Qavah Youth Leadership Challenge 2026
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> / Axes stratégiques
+        </div>
+        <h1>Les 4 pôles stratégiques 2026</h1>
+        <p>
+            Chaque projet candidat doit s'inscrire dans l'un des quatre grands pôles
+            stratégiques du QYLC 2026, pensés pour couvrir l'ensemble des défis
+            communautaires prioritaires.
+        </p>
+    </div>
+</section>
+
+<!-- DETAIL DES AXES -->
+
+<section class="content-block">
+    <div class="container">
+
+        {% for axe in axes %}
+        <div class="axis-detail reveal">
+
+            <div class="axis-detail-image">
+                <span class="axis-detail-number">{{ forloop.counter }}</span>
+                <img src="{% static axe.image %}" alt="{{ axe.title }}">
+            </div>
+
+            <div class="axis-detail-content">
+                <h3>{{ axe.title }}</h3>
+                <p>{{ axe.intro }}</p>
+
+                <div class="axis-themes">
+                    {% for theme in axe.themes %}
+                    <div class="axis-theme">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>{{ theme.title }}</strong>
+                            <span>{{ theme.desc }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-final">
+    <div class="cta-overlay"></div>
+    <div class="container">
+        <div class="cta-badge">
+            Votre projet s'inscrit dans l'un de ces pôles ?
+        </div>
+        <p>
+            Soumettez votre candidature dès maintenant et rejoignez la 4e édition
+            du Qavah Youth Leadership Challenge.
+        </p>
+        <div class="cta-buttons">
+            <a href="{% url 'apply' %}" class="btn-orange">Postuler maintenant</a>
+            <a href="{% url 'process' %}" class="btn-outline">Voir le déroulement</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

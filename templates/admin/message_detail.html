@@ -1,0 +1,35 @@
+{% extends 'admin/layout.html' %}
+{% load static %}
+
+{% block title %}{{ message_obj.subject }} — Espace organisateur QYLC{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'staff_messages' %}" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i> Tous les messages
+</a>
+
+<div class="admin-page-header">
+    <div>
+        <h1>{{ message_obj.subject }}</h1>
+        <p>Reçu le {{ message_obj.created_at|date:"d F Y à H:i" }}</p>
+    </div>
+</div>
+
+<div class="admin-card admin-message-card">
+
+    <dl class="admin-detail-list">
+        <div><dt>De</dt><dd>{{ message_obj.full_name }}</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ message_obj.email }}">{{ message_obj.email }}</a></dd></div>
+    </dl>
+
+    <h4>Message</h4>
+    <p class="admin-message-body">{{ message_obj.message|linebreaksbr }}</p>
+
+    <a href="mailto:{{ message_obj.email }}?subject=Re: {{ message_obj.subject }}" class="btn-primary">
+        <i class="fa-solid fa-reply"></i> Répondre par email
+    </a>
+
+</div>
+
+{% endblock %}

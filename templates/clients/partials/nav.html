@@ -1,0 +1,314 @@
+{% load static %}
+<style>
+/* ==================================================
+RESET
+================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f4f4;
+    color:#222;
+}
+
+a{
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ==================================================
+CONTAINER
+================================================== */
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ==================================================
+NAVBAR
+================================================== */
+
+.navbar{
+    width:100%;
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+.nav-container{
+    height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* ==================================================
+LOGO
+================================================== */
+
+.logo img{
+    height:80px;      /* ajuste selon la maquette */
+    width:auto;
+    display:block;
+}
+
+/* ==================================================
+MENU
+================================================== */
+
+.nav-menu{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-menu a{
+    color:#222;
+    font-size:14px;
+    font-weight:500;
+    white-space:nowrap;
+    transition:.3s;
+}
+
+.nav-menu a:hover{
+    color:#f68b1f;
+}
+
+/* ==================================================
+BUTTON
+================================================== */
+
+.contact-btn{
+
+    background:#f68b1f;
+    color:#fff;
+
+    padding:12px 24px;
+
+    font-size:14px;
+    font-weight:600;
+
+    border-radius:4px;
+
+    transition:.3s;
+}
+
+.contact-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 10px 20px rgba(246,139,31,.25);
+
+}
+
+/* ==================================================
+MOBILE BTN
+================================================== */
+
+.mobile-menu-btn{
+
+    display:none;
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    flex-direction:column;
+
+    gap:5px;
+}
+
+.mobile-menu-btn span{
+
+    width:28px;
+    height:3px;
+
+    background:#222;
+
+    border-radius:20px;
+}
+
+/* ==================================================
+MOBILE MENU
+================================================== */
+
+.mobile-menu{
+
+    position:absolute;
+
+    width:100%;
+
+    top:100%;
+
+    left:0;
+
+    background:white;
+
+    display:none;
+
+    flex-direction:column;
+
+    padding:25px;
+}
+
+.mobile-menu a{
+
+    color:#222;
+
+    padding:12px 0;
+
+    font-weight:500;
+
+    border-bottom:
+    1px solid rgba(0,0,0,.05);
+}
+
+.mobile-contact{
+
+    background:#f68b1f;
+
+    color:#fff !important;
+
+    margin-top:15px;
+
+    text-align:center;
+
+    border-radius:5px;
+}
+
+.mobile-menu.active{
+    display:flex;
+}
+
+/* ==================================================
+RESPONSIVE
+================================================== */
+
+@media(max-width:992px){
+
+    .nav-menu{
+        display:none;
+    }
+
+    .nav-right{
+        display:none;
+    }
+
+    .mobile-menu-btn{
+        display:flex;
+    }
+
+}
+</style>
+
+<nav class="navbar">
+
+    <div class="container nav-container">
+
+        <!-- LOGO -->
+        <a href="{% url 'index' %}" class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="QYLC Logo">
+        </a>
+
+        <!-- MENU DESKTOP -->
+        <ul class="nav-menu">
+
+            <li>
+                <a href="{% url 'index' %}">Accueil</a>
+            </li>
+
+            <li>
+                <a href="{% url 'about' %}">À propos</a>
+            </li>
+
+            <li>
+                <a href="{% url 'axes' %}">Axes stratégiques</a>
+            </li>
+
+            <li>
+                <a href="{% url 'process' %}">Processus</a>
+            </li>
+
+            <li>
+                <a href="{% url 'prizes' %}">Prix</a>
+            </li>
+
+            <li>
+                <a href="{% url 'laureates' %}">Lauréats</a>
+            </li>
+
+            <li>
+                <a href="{% url 'apply' %}">Postuler</a>
+            </li>
+
+        </ul>
+
+        <!-- BOUTON -->
+        <div class="nav-right">
+
+            <a href="{% url 'contact' %}" class="contact-btn">
+                Contactez-nous
+            </a>
+
+        </div>
+
+        <!-- MOBILE -->
+        <button class="mobile-menu-btn">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+    <!-- MENU MOBILE -->
+
+    <div class="mobile-menu">
+
+        <a href="{% url 'index' %}">Accueil</a>
+
+        <a href="{% url 'about' %}">À propos</a>
+
+        <a href="{% url 'axes' %}">Axes stratégiques</a>
+
+        <a href="{% url 'process' %}">Processus</a>
+
+        <a href="{% url 'prizes' %}">Prix</a>
+
+        <a href="{% url 'laureates' %}">Lauréats</a>
+
+        <a href="{% url 'apply' %}">Postuler</a>
+
+        <a href="{% url 'contact' %}" class="mobile-contact">
+            Contactez-nous
+        </a>
+
+    </div>
+
+</nav>

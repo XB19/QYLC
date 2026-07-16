@@ -1,0 +1,64 @@
+{% extends 'clients/base.html' %}
+{% load static %}
+
+{% block title %}
+Lauréats — Qavah Youth Leadership Challenge
+{% endblock %}
+
+{% block content %}
+
+<!-- BANDEAU -->
+
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'index' %}">Accueil</a> / Lauréats
+        </div>
+        <h1>Les lauréats du QYLC</h1>
+        <p>
+            Choisissez une édition pour découvrir les projets primés dans
+            chacun des pôles stratégiques du Qavah Youth Leadership Challenge.
+        </p>
+    </div>
+</section>
+
+<!-- EDITIONS -->
+
+<section class="content-block">
+    <div class="container">
+
+        <div class="editions-grid">
+            {% for ed in editions %}
+            <a href="{% url 'laureates_detail' ed.number %}" class="edition-card{% if ed.is_current %} is-current{% endif %}">
+
+                <span class="edition-number">{{ ed.label }}</span>
+
+                {% if ed.year %}
+                <span class="edition-year">Édition {{ ed.year }}</span>
+                {% endif %}
+
+                {% if ed.theme %}
+                <p class="edition-theme">“{{ ed.theme }}”</p>
+                {% endif %}
+
+                <span class="edition-status {% if ed.has_results %}done{% else %}pending{% endif %}">
+                    {% if ed.has_results %}
+                    <i class="fa-solid fa-trophy"></i> Lauréats disponibles
+                    {% else %}
+                    <i class="fa-solid fa-hourglass-half"></i> Édition en cours
+                    {% endif %}
+                </span>
+
+                <span class="edition-cta">
+                    Voir les lauréats
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </a>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

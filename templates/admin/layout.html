@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Espace organisateur — QYLC{% endblock %}
+    </title>
+
+    <!-- Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=9">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="admin-body{% block body_class %}{% endblock %}">
+
+    {% if request.user.is_authenticated %}
+    <header class="admin-topbar">
+        <div class="container admin-topbar-inner">
+
+            <a href="{% url 'staff_dashboard' %}" class="admin-logo">
+                <img src="{% static 'images/logo.png' %}" alt="QYLC">
+                <span>Espace organisateur</span>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="{% url 'staff_dashboard' %}"
+                   class="{% if request.resolver_match.url_name == 'staff_dashboard' %}active{% endif %}">
+                    Tableau de bord
+                </a>
+                <a href="{% url 'staff_candidatures' %}"
+                   class="{% if 'candidature' in request.resolver_match.url_name %}active{% endif %}">
+                    Candidatures
+                </a>
+                <a href="{% url 'staff_messages' %}"
+                   class="{% if 'message' in request.resolver_match.url_name %}active{% endif %}">
+                    Messages
+                </a>
+            </nav>
+
+            <div class="admin-user">
+                <span>
+                    <i class="fa-solid fa-circle-user"></i>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </span>
+                <a href="{% url 'staff_logout' %}" class="admin-logout" title="Se déconnecter">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+            </div>
+
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="admin-main">
+        <div class="container">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+    </main>
+
+    <script src="{% static 'js/main.js' %}?v=9" defer></script>
+
+</body>
+
+</html>

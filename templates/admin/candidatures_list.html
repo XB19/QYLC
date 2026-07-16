@@ -1,0 +1,101 @@
+{% extends 'admin/layout.html' %}
+{% load static %}
+
+{% block title %}Candidatures — Espace organisateur QYLC{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Candidatures</h1>
+        <p>{{ total_count }} candidature{{ total_count|pluralize }} trouvée{{ total_count|pluralize }}.</p>
+    </div>
+</div>
+
+<form method="get" class="admin-filter-bar">
+
+    <input type="text" name="q" value="{{ query }}" placeholder="Rechercher un projet, un nom, un email...">
+
+    <select name="axis">
+        <option value="">Tous les pôles</option>
+        {% for axe in axes %}
+        <option value="{{ axe.slug }}" {% if axe.slug == current_axis %}selected{% endif %}>{{ axe.title }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="status">
+        <option value="">Tous les statuts</option>
+        {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if value == current_status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn-primary">Filtrer</button>
+
+    {% if current_axis or current_status or query %}
+    <a href="{% url 'staff_candidatures' %}" class="admin-filter-reset">Réinitialiser</a>
+    {% endif %}
+
+</form>
+
+<div class="admin-card">
+
+    {% if page_obj %}
+    <div class="data-table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Projet</th>
+                    <th>Porteur</th>
+                    <th>Pôle</th>
+                    <th>Édition</th>
+                    <th>Statut</th>
+                    <th>Reçue le</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in page_obj %}
+                <tr>
+                    <td>{{ c.project_title }}</td>
+                    <td>{{ c.full_name }}</td>
+                    <td>{{ c.get_axis_display }}</td>
+                    <td>{{ c.edition }}</td>
+                    <td><span class="status-pill {{ c.status }}">{{ c.get_status_display }}</span></td>
+                    <td>{{ c.created_at|date:"d M Y" }}</td>
+                    <td>
+                        <a href="{% url 'staff_candidature_detail' c.pk %}" class="admin-row-link">
+                            Voir <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="admin-pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&axis={{ current_axis }}&status={{ current_status }}&q={{ query }}">
+            <i class="fa-solid fa-chevron-left"></i>
+        </a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&axis={{ current_axis }}&status={{ current_status }}&q={{ query }}">
+            <i class="fa-solid fa-chevron-right"></i>
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <p class="admin-empty">Aucune candidature ne correspond à ces critères.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

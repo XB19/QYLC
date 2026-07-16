@@ -1,0 +1,124 @@
+{% extends 'admin/layout.html' %}
+{% load static %}
+
+{% block title %}Tableau de bord — Espace organisateur QYLC{% endblock %}
+
+{% block content %}
+
+<div class="admin-page-header">
+    <div>
+        <h1>Tableau de bord</h1>
+        <p>Vue d'ensemble de l'édition en cours.</p>
+    </div>
+
+    {% if unread_messages %}
+    <a href="{% url 'staff_messages' %}" class="admin-alert-pill">
+        <i class="fa-solid fa-envelope"></i>
+        {{ unread_messages }} message{{ unread_messages|pluralize }} non lu{{ unread_messages|pluralize }}
+    </a>
+    {% endif %}
+</div>
+
+<div class="admin-stats">
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-folder-open"></i></div>
+        <span class="counter admin-stat-value" data-target="{{ stats.total }}">0</span>
+        <span class="admin-stat-label">Candidatures reçues</span>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-inbox"></i></div>
+        <span class="counter admin-stat-value" data-target="{{ stats.recue }}">0</span>
+        <span class="admin-stat-label">À traiter</span>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-list-check"></i></div>
+        <span class="counter admin-stat-value" data-target="{{ stats.preselection }}">0</span>
+        <span class="admin-stat-label">En présélection</span>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-star"></i></div>
+        <span class="counter admin-stat-value" data-target="{{ stats.finaliste }}">0</span>
+        <span class="admin-stat-label">Finalistes</span>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon"><i class="fa-solid fa-trophy"></i></div>
+        <span class="counter admin-stat-value" data-target="{{ stats.laureat }}">0</span>
+        <span class="admin-stat-label">Lauréats</span>
+    </div>
+
+</div>
+
+<div class="admin-card">
+    <h3>Répartition par pôle stratégique</h3>
+
+    <div class="admin-axis-breakdown">
+        {% for item in by_axis %}
+        <div class="admin-axis-row">
+            <span class="admin-axis-name">{{ item.axis.title }}</span>
+            <div class="admin-axis-bar">
+                <div class="admin-axis-bar-fill" style="width:{% widthratio item.count stats.total 100 %}%"></div>
+            </div>
+            <span class="admin-axis-count">{{ item.count }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="admin-two-col">
+
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>Dernières candidatures</h3>
+            <a href="{% url 'staff_candidatures' %}">Voir tout <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        {% if recent_candidatures %}
+        <ul class="admin-mini-list">
+            {% for c in recent_candidatures %}
+            <li>
+                <a href="{% url 'staff_candidature_detail' c.pk %}">
+                    <span class="admin-mini-title">{{ c.project_title }}</span>
+                    <span class="admin-mini-meta">{{ c.full_name }} — {{ c.created_at|date:"d M Y" }}</span>
+                </a>
+                <span class="status-pill {{ c.status }}">{{ c.get_status_display }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="admin-empty">Aucune candidature pour le moment.</p>
+        {% endif %}
+    </div>
+
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h3>Derniers messages</h3>
+            <a href="{% url 'staff_messages' %}">Voir tout <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        {% if recent_messages %}
+        <ul class="admin-mini-list">
+            {% for m in recent_messages %}
+            <li>
+                <a href="{% url 'staff_message_detail' m.pk %}">
+                    <span class="admin-mini-title">{{ m.subject }}</span>
+                    <span class="admin-mini-meta">{{ m.full_name }} — {{ m.created_at|date:"d M Y" }}</span>
+                </a>
+                {% if not m.is_read %}
+                <span class="status-pill next">Nouveau</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="admin-empty">Aucun message pour le moment.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}
