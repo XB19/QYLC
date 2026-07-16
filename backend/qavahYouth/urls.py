@@ -21,7 +21,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('qavahYouthApp.urls')),
+    path('api/', include('qavahYouthApp.api.urls')),
 ]
 
 if settings.DEBUG:
