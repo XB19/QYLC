@@ -10,7 +10,6 @@ media/
 node_modules/
 frontend/dist/
 frontend/.vite/
-server/dist/
 
 # OS / editors
 .DS_Store
