@@ -1,9 +1,4 @@
-# Python / Django
-__pycache__/
-*.pyc
-*.pyo
-db.sqlite3
-staticfiles/
+# Données runtime
 media/
 
 # Env
@@ -11,10 +6,11 @@ media/
 *.env
 !.env.example
 
-# Node / frontend
+# Node
 node_modules/
 frontend/dist/
 frontend/.vite/
+server/dist/
 
 # OS / editors
 .DS_Store

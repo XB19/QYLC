@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Les tables système Django (auth_group*, auth_permission, django_*) existent
+// toujours dans la base mais ne sont pas modélisées ici : elles ne sont plus
+// utilisées par ce serveur (aucune migration/suppression exécutée sur la base).
+
+model AuthUser {
+  id           Int       @id @default(autoincrement())
+  password     String    @db.VarChar(128)
+  last_login   DateTime? @db.Timestamptz(6)
+  is_superuser Boolean
+  username     String    @unique @db.VarChar(150)
+  first_name   String    @db.VarChar(150)
+  last_name    String    @db.VarChar(150)
+  email        String    @db.VarChar(254)
+  is_staff     Boolean
+  is_active    Boolean
+  date_joined  DateTime  @db.Timestamptz(6)
+
+  @@map("auth_user")
+}
+
+model Candidature {
+  id                  BigInt   @id @default(autoincrement())
+  full_name           String   @db.VarChar(150)
+  age                 Int      @db.SmallInt
+  gender              String   @db.VarChar(1)
+  phone               String   @db.VarChar(30)
+  email               String   @db.VarChar(254)
+  city                String   @db.VarChar(120)
+  zone                String   @db.VarChar(10)
+  compassion_center   String   @db.VarChar(150)
+  project_title       String   @db.VarChar(200)
+  axis                String   @db.VarChar(20)
+  participation_type  String   @db.VarChar(12)
+  team_members        String
+  problem_statement   String
+  proposed_solution   String
+  beneficiaries_count Int
+  video_link          String   @db.VarChar(200)
+  project_file        String?  @db.VarChar(100)
+  accepts_rules       Boolean
+  status              String   @default("recue") @db.VarChar(15)
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  photo               String?  @db.VarChar(100)
+  rank                Int?     @db.SmallInt
+  edition             Int      @default(4) @db.SmallInt
+
+  @@map("qavahYouthApp_candidature")
+}
+
+model ContactMessage {
+  id         BigInt   @id @default(autoincrement())
+  full_name  String   @db.VarChar(150)
+  email      String   @db.VarChar(254)
+  subject    String   @db.VarChar(200)
+  message    String
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@map("qavahYouthApp_contactmessage")
+}
