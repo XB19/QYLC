@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { AXES } from '../content/axes'
@@ -20,8 +20,10 @@ export default function Apply() {
 
   const [form, setForm] = useState<CandidatureFormData>(INITIAL)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [globalError, setGlobalError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  const alertRef = useRef<HTMLDivElement>(null)
 
   function update<K extends keyof CandidatureFormData>(field: K, value: CandidatureFormData[K]) {
     setForm((f) => ({ ...f, [field]: value }))
@@ -43,6 +45,7 @@ export default function Apply() {
     e.preventDefault()
     setSubmitting(true)
     setErrors({})
+    setGlobalError('')
 
     try {
       await submitCandidature(form)
@@ -50,11 +53,20 @@ export default function Apply() {
       setForm(INITIAL)
     } catch (err) {
       if (err instanceof ApiError && err.data && typeof err.data === 'object') {
-        const fieldErrors: Record<string, string> = {}
-        for (const [key, val] of Object.entries(err.data)) {
-          fieldErrors[key] = Array.isArray(val) ? String(val[0]) : String(val)
+        const data = err.data as Record<string, unknown>
+        if ('detail' in data) {
+          setGlobalError(String(data.detail))
+        } else {
+          const fieldErrors: Record<string, string> = {}
+          for (const [key, val] of Object.entries(data)) {
+            fieldErrors[key] = Array.isArray(val) ? String(val[0]) : String(val)
+          }
+          setErrors(fieldErrors)
         }
-        setErrors(fieldErrors)
+      } else {
+        setGlobalError(
+          "Votre candidature n'a pas pu être envoyée. Vérifiez votre connexion internet puis réessayez — vos réponses sont conservées."
+        )
       }
     } finally {
       setSubmitting(false)
@@ -62,6 +74,12 @@ export default function Apply() {
   }
 
   const hasErrors = Object.keys(errors).length > 0
+
+  useEffect(() => {
+    if (hasErrors || globalError) {
+      alertRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [errors, globalError, hasErrors])
 
   return (
     <>
@@ -77,6 +95,15 @@ export default function Apply() {
           </p>
         </div>
       </section>
+
+      {showSuccess && (
+        <SuccessModal
+          title="Candidature bien reçue !"
+          message="Votre dossier est bien parti et a été enregistré par notre équipe. Vous serez contacté(e) par email ou téléphone pour la suite du processus de sélection."
+          wish="Bonne chance pour le QYLC 2026 ! 🎉"
+          onClose={() => setShowSuccess(false)}
+        />
+      )}
 
       <section className="content-block alt">
         <div className="container">
@@ -105,16 +132,15 @@ export default function Apply() {
               </div>
             </div>
 
-            {showSuccess && (
-              <SuccessModal
-                title="Candidature envoyée !"
-                message="Votre candidature a bien été enregistrée. Merci et bonne chance pour la suite du QYLC 2026 !"
-                onClose={() => setShowSuccess(false)}
-              />
+            {globalError && (
+              <div className="alert alert-error" ref={alertRef} role="alert">
+                <i className="fa-solid fa-triangle-exclamation"></i>
+                {globalError}
+              </div>
             )}
 
-            {hasErrors && (
-              <div className="alert alert-error">
+            {hasErrors && !globalError && (
+              <div className="alert alert-error" ref={alertRef} role="alert">
                 <i className="fa-solid fa-triangle-exclamation"></i>
                 Merci de corriger les champs indiqués ci-dessous avant de soumettre votre candidature.
               </div>
@@ -295,8 +321,15 @@ export default function Apply() {
 
                 <div style={{ marginTop: 28 }}>
                   <button type="submit" className="btn-primary apply-submit" disabled={submitting}>
-                    {submitting ? 'Envoi en cours...' : 'Envoyer ma candidature'}
+                    {submitting ? (
+                      <><i className="fa-solid fa-circle-notch fa-spin"></i> Envoi en cours...</>
+                    ) : (
+                      <><i className="fa-solid fa-paper-plane"></i> Envoyer ma candidature</>
+                    )}
                   </button>
+                  <p className="apply-submit-hint">
+                    L'envoi peut prendre quelques secondes si votre dossier PDF est volumineux.
+                  </p>
                 </div>
               </div>
             </form>

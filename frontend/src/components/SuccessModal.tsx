@@ -4,14 +4,19 @@ import { launchConfetti } from '../lib/pageEffects'
 interface SuccessModalProps {
   title: string
   message: string
+  wish?: string
   onClose: () => void
 }
 
-export default function SuccessModal({ title, message, onClose }: SuccessModalProps) {
+export default function SuccessModal({ title, message, wish, onClose }: SuccessModalProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const okRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null
     document.body.classList.add('modal-open')
+    okRef.current?.focus()
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let stop: (() => void) | undefined
     if (canvasRef.current && !reduceMotion) {
@@ -27,6 +32,7 @@ export default function SuccessModal({ title, message, onClose }: SuccessModalPr
       document.body.classList.remove('modal-open')
       document.removeEventListener('keydown', onKeyDown)
       if (stop) stop()
+      previousFocus?.focus()
     }
   }, [onClose])
 
@@ -34,6 +40,9 @@ export default function SuccessModal({ title, message, onClose }: SuccessModalPr
     <div
       id="successModal"
       className="modal-overlay show"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="successModalTitle"
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <canvas className="confetti-canvas" ref={canvasRef} />
@@ -44,10 +53,11 @@ export default function SuccessModal({ title, message, onClose }: SuccessModalPr
         <div className="modal-icon">
           <i className="fa-solid fa-circle-check" />
         </div>
-        <h3>{title}</h3>
+        <h3 id="successModalTitle">{title}</h3>
         <p>{message}</p>
-        <button type="button" className="btn-primary modal-ok" onClick={onClose}>
-          OK
+        {wish && <p className="modal-wish">{wish}</p>}
+        <button type="button" className="btn-primary modal-ok" ref={okRef} onClick={onClose}>
+          OK, j'ai compris
         </button>
       </div>
     </div>

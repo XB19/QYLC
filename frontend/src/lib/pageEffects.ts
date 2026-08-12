@@ -267,78 +267,6 @@ function initGalleryMarquee(): Cleanup {
   return () => observer.disconnect()
 }
 
-function initTestimonialSlider(): Cleanup {
-  const wrapper = document.querySelector<HTMLElement>('.testimonials')
-  if (!wrapper) return () => {}
-
-  const slides = Array.from(wrapper.querySelectorAll<HTMLElement>('.testimonial-card'))
-  const nav = wrapper.querySelector<HTMLElement>('.testimonial-nav')
-  const dotsWrap = wrapper.querySelector<HTMLElement>('.slider-dots')
-
-  if (slides.length <= 1) {
-    if (nav) nav.style.display = 'none'
-    if (dotsWrap) dotsWrap.style.display = 'none'
-    return () => {}
-  }
-
-  let current = slides.findIndex((s) => s.classList.contains('active'))
-  if (current < 0) current = 0
-
-  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll<HTMLElement>('span')) : []
-
-  function show(i: number) {
-    slides[current].classList.remove('active')
-    slides[current].style.display = 'none'
-    if (dots[current]) dots[current].classList.remove('active')
-
-    current = (i + slides.length) % slides.length
-
-    slides[current].classList.add('active')
-    slides[current].style.display = 'flex'
-    if (dots[current]) dots[current].classList.add('active')
-  }
-
-  slides.forEach((s, i) => {
-    s.classList.toggle('active', i === current)
-    s.style.display = i === current ? 'flex' : 'none'
-  })
-  dots.forEach((d, i) => d.classList.toggle('active', i === current))
-
-  const prevBtn = wrapper.querySelector<HTMLButtonElement>('.testimonial-nav button:first-child')
-  const nextBtn = wrapper.querySelector<HTMLButtonElement>('.testimonial-nav button:last-child')
-  const onPrev = () => show(current - 1)
-  const onNext = () => show(current + 1)
-  if (prevBtn) prevBtn.addEventListener('click', onPrev)
-  if (nextBtn) nextBtn.addEventListener('click', onNext)
-
-  const dotHandlers: Array<[HTMLElement, () => void]> = dots.map((dot, i) => {
-    const handler = () => show(i)
-    dot.addEventListener('click', handler)
-    return [dot, handler]
-  })
-
-  let auto: number | undefined
-  const onEnter = () => window.clearInterval(auto)
-  const onLeave = () => {
-    auto = window.setInterval(() => show(current + 1), 7000)
-  }
-
-  if (!REDUCE_MOTION) {
-    auto = window.setInterval(() => show(current + 1), 7000)
-    wrapper.addEventListener('mouseenter', onEnter)
-    wrapper.addEventListener('mouseleave', onLeave)
-  }
-
-  return () => {
-    if (prevBtn) prevBtn.removeEventListener('click', onPrev)
-    if (nextBtn) nextBtn.removeEventListener('click', onNext)
-    dotHandlers.forEach(([dot, handler]) => dot.removeEventListener('click', handler))
-    wrapper.removeEventListener('mouseenter', onEnter)
-    wrapper.removeEventListener('mouseleave', onLeave)
-    window.clearInterval(auto)
-  }
-}
-
 function initFaqAccordion(): Cleanup {
   const items = Array.from(document.querySelectorAll<HTMLDetailsElement>('.faq-column details'))
   if (!items.length) return () => {}
@@ -515,7 +443,6 @@ export function initPageEffects(): Cleanup {
     initHeroSlideshow(),
     initHeroParallax(),
     initGalleryMarquee(),
-    initTestimonialSlider(),
     initFaqAccordion(),
     initBackToTop(),
   ]

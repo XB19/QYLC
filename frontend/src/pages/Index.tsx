@@ -5,6 +5,8 @@ import { STATS } from '../content/stats'
 import { STEPS } from '../content/steps'
 import { AWARDS } from '../content/awards'
 import { FAQ } from '../content/faq'
+import { TESTIMONIALS } from '../content/testimonials'
+import TestimonialsCarousel from '../components/TestimonialsCarousel'
 
 const GALLERY_IMAGES = [...AXES.map((a) => a.image), '/images/about.webp', '/images/theme-bg.webp']
 
@@ -193,33 +195,7 @@ export default function Index() {
         <div className="container">
           <h2 className="testimonials-title">Ils ont participé, ils témoignent</h2>
 
-          <div className="testimonial-card active">
-            <div className="testimonial-content">
-              <p>
-                Le QYC a transformé ma vision du leadership et m'a permis de lancer mon projet.
-              </p>
-
-              <div className="author-box">
-                <div className="author-flag"></div>
-                <div>
-                  <h4>KOMADAN Josué</h4>
-                  <span>Participant de TQG'005</span>
-                </div>
-              </div>
-
-              <div className="testimonial-nav">
-                <button><i className="fa-solid fa-chevron-left"></i></button>
-                <button><i className="fa-solid fa-chevron-right"></i></button>
-              </div>
-            </div>
-
-            <div className="testimonial-image">
-              <img src="/images/leadership.webp" alt="" />
-              <div className="slider-dots">
-                <span className="active"></span>
-              </div>
-            </div>
-          </div>
+          <TestimonialsCarousel testimonials={TESTIMONIALS} />
         </div>
       </section>
 
